@@ -7,7 +7,8 @@ const initializePassport = require('./config/passport');
 const db = require('./db/queries')
 const loginRoute = require('./routes/loginRoute')
 const registerRoute = require('./routes/registerRoute')
-const postRoute = require('./routes/postRoute')
+const postRoute = require('./routes/postRoute');
+const { toString } = require('express-validator/lib/utils');
 
 const app = express();
 initializePassport(passport)
@@ -37,13 +38,24 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', async(req, res, next)=>{
     const posts = await db.allPosts()
     console.log(posts)
-      res.render('index', {posts: posts});
+      res.render('index', {posts: posts, user: req.user});
 })
 
 app.use('/login', loginRoute)
 app.use('/register', registerRoute)
 app.use('/post', postRoute)
-
+app.get('/logout', (req, res, next)=>{
+    req.logOut((err)=>{
+        if(err){
+            throw Error(`Logout Error: ${err}`)
+        }
+        res.redirect('/')
+    })
+})
+// Add a secret route to make a member
+// app.get('/secretCode', ()=>{
+//     if(env.process.SECRET_CODE === String(req.body.code))
+// })
 
 app.listen(process.env.PORT, (err)=>{
     if(err){

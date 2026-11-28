@@ -7,15 +7,30 @@
 <body>
     <h1>Posts:</h1>
 
+
+    <%if(user){%>
+    <h3>
+        Welcome <%= user.firstname %>
+    </h3>
+    <%}%>
+
+    <%if(posts.length > 0){%>
+    <% const poster = user? posts.poster: 'Anonymous'%>
         <ul>
-        <% posts.map((post)=>{ %>
+        <% posts.map((post)=>{%>
             <li>
                 <div>
-                   <h2> <%= post.poster %> </h2>
+                   <h2> <%= poster%> </h2>
                    <p> <%= post.content %> </p>
                 </div>
             </li>
             <% }) %>
     </ul>
+    <% } %>
+
+    <%if(user){%>
+    <a href="/logout">Log Out</a>
+    <% } %>
+            
 </body>
 </html>

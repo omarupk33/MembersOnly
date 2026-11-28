@@ -32,8 +32,6 @@ const validateRegister = [
           throw new Error('The two passwords are not matching');
         }
       }).escape()
-      ,
-      body('isMember').optional().toBoolean().isBoolean()
   ]
 
 
@@ -50,10 +48,10 @@ async function registerControllerPost(req, res, next){
     }
 
     try{
-    const {firstname, lastname, email, password, isMember} = req.body
-    const member_status = isMember || false
+    const {firstname, lastname, email, password} = req.body
+
     const hashedPassword =  await bcrypt.hash(password, 10)
-    registerUser(firstname, lastname, email, hashedPassword, member_status )
+    registerUser(firstname, lastname, email, hashedPassword)
     
     res.redirect('/')
     }

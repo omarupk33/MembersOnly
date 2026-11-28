@@ -14,7 +14,7 @@ router.post('/',(req, res, next)=>{
     // Post logic and db
     const {post} = req.body
     // You can get req.user from the passport implication
-    addPost('Anonymous', post)
+    addPost(req.user.firstname || 'Anonymous', post)
     res.redirect('/')
 })
 

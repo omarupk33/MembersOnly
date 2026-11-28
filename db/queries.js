@@ -2,12 +2,12 @@ const pool = require('./pool')
 
 
 // err here
-async function registerUser(firstname, lastname, email, password, membership_status) {
+async function registerUser(firstname, lastname, email, password) {
   const { rows } = await pool.query(`INSERT INTO members 
     (firstname, lastname, email, password, membership_status) 
     VALUES
     ($1, $2, $3, $4, $5);
-`,[firstname, lastname, email, password, membership_status]);
+`,[firstname, lastname, email, password, false]);
   return rows;
 }
 

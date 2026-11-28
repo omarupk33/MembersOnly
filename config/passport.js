@@ -15,11 +15,14 @@ const authenticateUser = async(email, password, done) => {
 
       const member = await findMemberByEmail(email)
 
-      const isMatch = await bcrypt.compare(password, member.password);
+        
         if (!member) {
           console.log("Incorrect email")
           return done(null, false, { message: "Incorrect email" })
         }
+
+        const isMatch = await bcrypt.compare(password, member.password);
+
         if (!isMatch) {
           console.log("Incorrect password")
           return done(null, false, { message: "Incorrect password" })

@@ -15,5 +15,4 @@ router.post('/', validateLogin, validateErrors, passport.authenticate("local", {
   }))
 
 
-// , loginControllerPost
 module.exports = router

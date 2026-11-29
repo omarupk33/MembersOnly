@@ -36,5 +36,19 @@ async function allPosts() {
   return rows;
 }
 
+async function makeMember(firstname){
+  const { rows } = await pool.query(`UPDATE members set membership_status = true
+    WHERE firstname = $1;`, [firstname]);
+  return rows;
+}
 
-module.exports = {registerUser, findMemberByEmail, addPost, allPosts}
+async function isSpecialMember(firstname){
+  const { rows } = await pool.query(`select membership_status FROM members
+    WHERE firstname = $1;`, [firstname]);
+  return rows;
+}
+
+
+
+module.exports = {registerUser, findMemberByEmail,
+         addPost, allPosts, makeMember, isSpecialMember}

@@ -4,11 +4,14 @@
     <title>Post</title>
 </head>
 <body>
+    <%if(user){%>
+
     <form action="/post" method="POST">
     Post Something:
     <br><textarea name="post" id="post" placeholder="Post something..."
     rows="5" cols="40" style="resize: none;"></textarea>
     <input type="submit" value="Submit">
     </form>
+    <%}%>
 </body>
 </html>

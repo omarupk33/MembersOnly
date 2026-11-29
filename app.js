@@ -52,10 +52,33 @@ app.get('/logout', (req, res, next)=>{
         res.redirect('/')
     })
 })
+
+
+
+app.get('/protected', async (req, res, next)=>{
+    if(req.isAuthenticated && res.user){
+    const haveMemberShip = await db.isSpecialMember(req.user.firstname)
+    if(haveMemberShip){
+        res.render('protected')
+        return
+    }
+    }
+
+    res.send('You don not have a membership')
+})
+
 // Add a secret route to make a member
-// app.get('/secretCode', ()=>{
-//     if(env.process.SECRET_CODE === String(req.body.code))
-// })
+app.get('/secretCode',(req, res, next)=>{
+    res.render('secretCode')
+})
+
+app.post('/secretCode',async (req, res, next)=>{
+    if(req.isAuthenticated){
+    if(process.env.SECRET_CODE === String(req.body.code)){
+    await db.makeMember(req.user.firstname)
+}}
+    res.redirect('/protected')
+})
 
 app.listen(process.env.PORT, (err)=>{
     if(err){

@@ -6,7 +6,7 @@ const {addPost} = require('../db/queries');
 
 
 router.get('/',(req, res, next)=>{
-    res.render('post')
+    res.render('post', {user: req.user})
 })
 
 
